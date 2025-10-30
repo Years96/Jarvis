@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis Browser</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar for Claude AI -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Jarvis AI</h2>
+                <button id="toggleSidebar" class="toggle-btn">◀</button>
+            </div>
+            <div class="sidebar-content">
+                <webview
+                    id="claudeWebview"
+                    src="https://claude.ai"
+                    partition="persist:claude"
+                    allowpopups
+                    useragent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                ></webview>
+            </div>
+            <div class="sidebar-footer">
+                <button id="sendPageBtn" class="action-btn" title="Send current page to Claude">
+                    📄 Send Page to AI
+                </button>
+                <button id="readPageBtn" class="action-btn" title="Read page content">
+                    📖 Read Page
+                </button>
+            </div>
+        </div>
+
+        <!-- Main browser area -->
+        <div class="browser-container" id="browserContainer">
+            <div class="browser-header">
+                <div class="browser-controls">
+                    <button id="backBtn" class="nav-btn" title="Back">←</button>
+                    <button id="forwardBtn" class="nav-btn" title="Forward">→</button>
+                    <button id="refreshBtn" class="nav-btn" title="Refresh">⟳</button>
+                    <button id="homeBtn" class="nav-btn" title="Home">⌂</button>
+                </div>
+
+                <div class="address-bar-container">
+                    <input
+                        type="text"
+                        id="addressBar"
+                        class="address-bar"
+                        placeholder="Enter URL or search..."
+                    >
+                    <button id="goBtn" class="go-btn">Go</button>
+                </div>
+
+                <div class="browser-actions">
+                    <button id="newTabBtn" class="action-btn-small" title="New Tab">+</button>
+                    <button id="toggleSidebarMain" class="action-btn-small" title="Toggle AI Sidebar">🤖</button>
+                </div>
+            </div>
+
+            <div class="tabs-container" id="tabsContainer">
+                <div class="tab active" data-tab-id="0">
+                    <span class="tab-title">New Tab</span>
+                    <button class="tab-close">×</button>
+                </div>
+            </div>
+
+            <div class="webview-container" id="webviewContainer">
+                <webview
+                    id="browserWebview-0"
+                    class="browser-webview active"
+                    src="https://www.google.com"
+                    partition="persist:browser"
+                    allowpopups
+                    useragent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                ></webview>
+            </div>
+
+            <div class="status-bar" id="statusBar">
+                <span id="statusText">Ready</span>
+                <span id="loadingIndicator" class="loading-indicator" style="display: none;">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
